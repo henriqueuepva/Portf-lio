@@ -4,6 +4,51 @@ console.log("JavaScript conectado!");
 const anoAtual = new Date().getFullYear();
 document.getElementById("ano").textContent = anoAtual;
 
+/* ===== Efeito de digitação ===== */
+const textoDigitado = document.getElementById("digitando");
+
+const frases = [
+  "Desenvolvedor em formação",
+  "Empreendedor",
+  "Futuro engenheiro de software",
+  "Entusiasta de Arduino e C++"
+];
+
+const semAnimacao = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let indiceFrase = 0;
+let indiceLetra = 0;
+let apagando = false;
+
+function digitar() {
+  const fraseAtual = frases[indiceFrase];
+
+  if (apagando) {
+    indiceLetra--;
+  } else {
+    indiceLetra++;
+  }
+
+  textoDigitado.textContent = fraseAtual.slice(0, indiceLetra);
+
+  let atraso = apagando ? 40 : 80;
+
+  if (!apagando && indiceLetra === fraseAtual.length) {
+    apagando = true;
+    atraso = 1500;
+  } else if (apagando && indiceLetra === 0) {
+    apagando = false;
+    indiceFrase = (indiceFrase + 1) % frases.length;
+    atraso = 400;
+  }
+
+  setTimeout(digitar, atraso);
+}
+
+if (textoDigitado && !semAnimacao) {
+  digitar();
+}
+
 /* ===== Animação de entrada ao rolar ===== */
 const elementos = document.querySelectorAll("section, article");
 

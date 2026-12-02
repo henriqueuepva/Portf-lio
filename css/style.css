@@ -112,6 +112,22 @@ nav a.ativo {
   margin: 16px 0 32px;
 }
 
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 4px;
+  background: var(--destaque);
+  vertical-align: text-bottom;
+  animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
 .botao {
   display: inline-block;
   padding: 12px 24px;
@@ -214,6 +230,10 @@ footer p {
 @media (prefers-reduced-motion: reduce) {
   .revelar {
     transition: none;
+  }
+
+  .cursor {
+    display: none;
   }
 }
 
