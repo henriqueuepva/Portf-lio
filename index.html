@@ -65,17 +65,23 @@
       </article>
     </section>
 
-    <section id="contato">
-      <h2>Contato</h2>
-      <p>Vamos conversar?</p>
-      <a href="mailto:henriquepaivamg@gmail.com">henriquepaivamg@gmail.com</a>
-    </section>
-  </main>
+  <section id="contato">
+  <h2>Contato</h2>
+  <p>Vamos conversar? Envie uma mensagem pelo formulário ou escreva direto para o meu e-mail.</p>
 
-  <footer>
-    <p>© 2026 Henrique Paiva</p>
-  </footer>
+ <form id="form-contato" action="https://formspree.io/f/mkjrdadv" method="POST">
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" name="nome" required>
 
-  <script src="js/script.js"></script>
-</body>
-</html>
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="mensagem">Mensagem</label>
+    <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+    <button type="submit" class="botao">Enviar mensagem</button>
+    <p id="status-form" role="status"></p>
+  </form>
+
+  <p>Ou escreva para <a href="mailto:henriquepaivamg@gmail.com">henriquepaivamg@gmail.com</a></p>
+</section>

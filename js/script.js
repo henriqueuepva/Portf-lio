@@ -90,3 +90,39 @@ const observadorMenu = new IntersectionObserver(
 );
 
 secoes.forEach((secao) => observadorMenu.observe(secao));
+
+/* ===== Formulário de contato ===== */
+const formulario = document.getElementById("form-contato");
+const statusForm = document.getElementById("status-form");
+
+if (formulario) {
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    const botaoEnviar = formulario.querySelector("button");
+    botaoEnviar.disabled = true;
+    statusForm.className = "";
+    statusForm.textContent = "Enviando...";
+
+    try {
+      const resposta = await fetch(formulario.action, {
+        method: "POST",
+        body: new FormData(formulario),
+        headers: { Accept: "application/json" }
+      });
+
+      if (resposta.ok) {
+        statusForm.textContent = "Mensagem enviada! Obrigado pelo contato.";
+        statusForm.className = "sucesso";
+        formulario.reset();
+      } else {
+        throw new Error("Falha no envio");
+      }
+    } catch (erro) {
+      statusForm.textContent = "Não foi possível enviar. Tente de novo ou use o e-mail abaixo.";
+      statusForm.className = "erro";
+    } finally {
+      botaoEnviar.disabled = false;
+    }
+  });
+}
